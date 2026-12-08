@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight, Heart, MapPin, X } from 'lucide-react'
+import WeddingMusic from './WeddingMusic'
+import useAutoScroll from './useAutoScroll'
+import { formatWeddingDate, wedding } from './wedding'
+import InvitationCover from './InvitationCover'
+import LanguageSelector from './LanguageSelector'
 
 const photos = [
   { file: 'photo-1.svg', vi: 'Khoảnh khắc hôn nhau', en: 'A kiss together', fr: 'Un baiser ensemble' },
@@ -11,24 +16,29 @@ const photos = [
   { file: 'photo-6.svg', vi: 'Kỷ niệm trước ngày cưới', en: 'Before our wedding day', fr: 'Avant notre jour de mariage' },
 ]
 
-const locales = [
-  { code: 'vi', label: 'VI' },
-  { code: 'en', label: 'EN' },
-  { code: 'fr', label: 'FR' },
-]
-
 function App() {
+  const [opened, setOpened] = useState(false)
+
+  return opened ? <WeddingSite /> : <InvitationCover onOpen={() => setOpened(true)} />
+}
+
+function WeddingSite() {
+  useAutoScroll()
   const { t, i18n } = useTranslation()
   const [selectedPhoto, setSelectedPhoto] = useState<number | null>(null)
-
-  const changeLanguage = (locale: string) => {
-    i18n.changeLanguage(locale)
-    localStorage.setItem('wedding-locale', locale)
-  }
 
   useEffect(() => {
     document.documentElement.lang = i18n.language
   }, [i18n.language])
+
+  useEffect(() => {
+    if (window.location.hash) {
+      const target = document.getElementById(window.location.hash.slice(1))
+      target?.scrollIntoView()
+    } else {
+      document.getElementById('wedding-title')?.focus({ preventScroll: true })
+    }
+  }, [])
 
   useEffect(() => {
     if (selectedPhoto === null) return
@@ -50,25 +60,13 @@ function App() {
   return (
     <>
       <header className="topbar">
-        <a className="brand" href="#top" aria-label="Wedding home">DT <Heart size={12} fill="currentColor" /> TD</a>
+        <a className="brand" href="#top" aria-label="Wedding home">T <Heart size={12} fill="currentColor" /> D</a>
         <nav aria-label="Main navigation">
           <a href="#schedule">{t('nav.schedule')}</a>
           <a href="#story">{t('nav.story')}</a>
           <a href="#album">{t('nav.album')}</a>
         </nav>
-        <div className="languages" aria-label="Language selector">
-          {locales.map((locale) => (
-            <button
-              key={locale.code}
-              type="button"
-              className={i18n.language === locale.code ? 'active' : ''}
-              aria-current={i18n.language === locale.code ? 'true' : undefined}
-              onClick={() => changeLanguage(locale.code)}
-            >
-              {locale.label}
-            </button>
-          ))}
-        </div>
+        <LanguageSelector />
       </header>
 
       <main>
@@ -76,8 +74,8 @@ function App() {
           <img className="hero-photo" src="./images/photo-1.svg" alt={photoLabel(photos[0])} />
           <div className="hero-card">
             <p className="eyebrow">{t('hero.eyebrow')}</p>
-            <p className="date">{t('hero.date')}</p>
-            <h1><span>{t('hero.titleOne')}</span><em>&</em><span>{t('hero.titleTwo')}</span></h1>
+            <p className="date">{formatWeddingDate(wedding.weddingDate, i18n.language)}</p>
+            <h1 id="wedding-title" tabIndex={-1}><span>{wedding.groom}</span><em>&</em><span>{wedding.bride}</span></h1>
             <p className="hero-message">{t('hero.message')}</p>
             <a className="primary-button" href="#schedule">{t('hero.cta')}</a>
           </div>
@@ -90,16 +88,16 @@ function App() {
             <p>{t('scheduleLead')}</p>
           </div>
           <div className="timeline">
-            {(['ceremony', 'reception'] as const).map((event, index) => (
-              <article className="timeline-item" key={event}>
-                <div className="timeline-time"><strong>{index === 0 ? '09:00' : '11:30'}</strong><span>{index === 0 ? 'AM' : 'AM'}</span></div>
+            {wedding.events.map((event, index) => (
+              <article className="timeline-item" key={event.id}>
+                <div className="timeline-time"><strong>{event.time}</strong></div>
                 <div className="timeline-marker"><span>{index + 1}</span></div>
                 <div className="timeline-content">
-                  <p className="event-type">{index === 0 ? '01' : '02'} / {t(`events.${event}.title`)}</p>
-                  <h3>{t(`events.${event}.title`)}</h3>
-                  <p className="venue-name">{t(`events.${event}.venue`)}</p>
-                  <p className="address"><MapPin size={16} /> {t(`events.${event}.address`)}</p>
-                  <p className="event-note">{t(`events.${event}.note`)}</p>
+                  <p className="event-type">{String(index + 1).padStart(2, '0')} / {formatWeddingDate(event.date, i18n.language)}</p>
+                  <h3>{t(`events.${event.id}`)}</h3>
+                  <p className="venue-name">{t(`families.${event.family}`)}</p>
+                  <p className="address"><MapPin size={16} /> {wedding.families[event.family].address}</p>
+                  <a href={wedding.families[event.family].mapUrl} target="_blank" rel="noopener noreferrer">{t('directions')}</a>
                 </div>
               </article>
             ))}
@@ -135,27 +133,31 @@ function App() {
             <p className="eyebrow">Join us</p>
             <h2>{t('venueTitle')}</h2>
             <p>{t('venueLead')}</p>
-            <h3>{t('events.reception.venue')}</h3>
-            <p>{t('events.reception.address')}</p>
-            <a className="secondary-button" href="https://maps.google.com/" target="_blank" rel="noreferrer">{t('directions')}</a>
+            {(['bride', 'groom'] as const).map((family) => (
+              <div className="family-details" key={family}>
+                <h3>{t(`families.${family}`)}</h3>
+                <p>{wedding.families[family].parents}</p>
+                <p>{wedding.families[family].address}</p>
+                <a className="secondary-button" href={wedding.families[family].mapUrl} target="_blank" rel="noopener noreferrer">{t('directions')}</a>
+              </div>
+            ))}
           </div>
-          <div className="map-card" aria-label="Venue location">
-            <div className="map-grid"></div>
-            <div className="map-pin"><MapPin size={28} fill="currentColor" /></div>
+          <div className="gift-card">
+            <h2>{t('gift.title')}</h2>
+            <p>{t('gift.message')}</p>
+            <img src={wedding.gift.qrImage} alt={t('gift.qrAlt')} loading="lazy" />
+            <p>{wedding.gift.bank} · {wedding.gift.account}</p>
+            <p>{wedding.gift.accountHolder}</p>
           </div>
-        </section>
-
-        <section className="guest-info">
-          <h2>{t('guestTitle')}</h2>
-          <div><span>{t('dressCode')}</span><strong>{t('dress')}</strong></div>
-          <div><span>{t('contact')}</span><strong>+84 90 123 4567</strong></div>
         </section>
       </main>
 
       <footer>
-        <p>Dương Toàn <Heart size={13} fill="currentColor" /> Thùy Dung</p>
+        <p>{wedding.groom} <Heart size={13} fill="currentColor" /> {wedding.bride}</p>
         <span>{t('footer')}</span>
       </footer>
+
+      <WeddingMusic />
 
       {selectedPhoto !== null && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={photoLabel(photos[selectedPhoto])} onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedPhoto(null) }}>

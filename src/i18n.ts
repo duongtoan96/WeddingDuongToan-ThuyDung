@@ -5,22 +5,29 @@ const resources = {
   vi: {
     translation: {
       nav: { schedule: 'Lịch trình', story: 'Câu chuyện', album: 'Album', venue: 'Địa điểm' },
-      hero: { eyebrow: 'Chúng tôi sắp kết hôn', date: '21 · 02 · 2027', titleOne: 'Dương Toàn', titleTwo: 'Thùy Dung', message: 'Trân trọng kính mời bạn cùng sẻ chia niềm vui trong ngày đặc biệt của chúng tôi.', cta: 'Xem lịch trình' },
+      languageSelector: 'Chọn ngôn ngữ',
+      invitation: { overline: 'Một ngày thật đặc biệt', prompt: 'Một lời mời dành cho bạn', open: 'Mở thiệp mời', title: 'Thiệp mời', note: 'Rất mong được gặp bạn trong ngày vui của chúng tôi' },
+      hero: { eyebrow: 'Chúng tôi sắp kết hôn', message: 'Trân trọng kính mời bạn cùng sẻ chia niềm vui trong ngày đặc biệt của chúng tôi.', cta: 'Xem lịch trình' },
       scheduleTitle: 'Lịch trình', scheduleLead: 'Một ngày trọn vẹn cùng gia đình và bạn bè.',
-      events: {
-        ceremony: { title: 'Lễ thành hôn', venue: 'Nhà thờ Đức Bà', address: '01 Công xã Paris, Quận 1, TP. Hồ Chí Minh', note: 'Mời quý khách có mặt trước 30 phút.' },
-        reception: { title: 'Tiệc chiêu đãi', venue: 'White Palace - Pearl Hall', address: '194 Hoàng Văn Thụ, Phường 9, Quận Phú Nhuận, TP. Hồ Chí Minh', note: 'Ăn trưa và giao lưu cùng chúng tôi.' }
-      },
+      events: { engagement: 'Lễ ăn hỏi', ceremony: 'Lễ thành hôn' },
+      families: { bride: 'Tư gia nhà gái', groom: 'Tư gia nhà trai' },
       storyTitle: 'Câu chuyện chúng tôi',
-      story: 'Từ một buổi cà phê ngẫu nhiên đến những chuyến đi dài, chúng tôi đã học cách làm ấm nhau qua từng cơn gió. Hôm nay, chúng tôi mong được viết tiếp câu chuyện này bên những người mình yêu thương.',
+      story: 'Chúng tôi rất vui được chia sẻ những khoảnh khắc ý nghĩa này cùng gia đình và bạn bè.',
       albumTitle: 'Album ảnh', albumLead: 'Những khoảnh khắc nhỏ tạo nên cả một hành trình.',
       venueTitle: 'Địa điểm', venueLead: 'Rất mong được đón tiếp bạn trong ngày trọng đại.',
       directions: 'Chỉ đường',
-      guestTitle: 'Thông tin khách mời',
-      dressCode: 'Trang phục',
-      dress: 'Trang nhã, ấm áp',
-      contact: 'Liên hệ',
+      gift: { title: 'Hộp quà', message: 'Sự hiện diện và lời chúc của bạn là niềm vui của chúng tôi.', qrAlt: 'Mã QR hộp quà cưới Vietcombank' },
       footer: 'Cảm ơn bạn đã là một phần trong ngày của chúng tôi.',
+      music: {
+        title: 'Nhạc ngày cưới',
+        ready: 'Chạm hoặc nhấn phím để phát nhạc.',
+        playing: 'Đang phát nhạc.',
+        paused: 'Đã tạm dừng.',
+        blocked: 'Trình duyệt đã chặn phát nhạc. Hãy nhấn nút phát để thử lại.',
+        error: 'Không thể tải tệp nhạc. Vui lòng kiểm tra tệp MP3.',
+        play: 'Phát nhạc',
+        pause: 'Tạm dừng nhạc'
+      },
       close: 'Đóng',
       previous: 'Ảnh trước',
       next: 'Ảnh tiếp theo'
@@ -29,22 +36,29 @@ const resources = {
   en: {
     translation: {
       nav: { schedule: 'Schedule', story: 'Our story', album: 'Gallery', venue: 'Venue' },
-      hero: { eyebrow: 'We are getting married', date: 'February 21, 2027', titleOne: 'Duong Toan', titleTwo: 'Thuy Dung', message: 'We would be honoured to have you share this special day with us.', cta: 'View schedule' },
+      languageSelector: 'Choose a language',
+      invitation: { overline: 'A very special day', prompt: 'An invitation for you', open: 'Open invitation', title: 'You are invited', note: 'We look forward to celebrating with you' },
+      hero: { eyebrow: 'We are getting married', message: 'We would be honoured to have you share this special day with us.', cta: 'View schedule' },
       scheduleTitle: 'The schedule', scheduleLead: 'A beautiful day with family and friends.',
-      events: {
-        ceremony: { title: 'Wedding ceremony', venue: 'Notre-Dame Cathedral', address: '01 Cong xa Paris, District 1, Ho Chi Minh City', note: 'Please arrive 30 minutes early.' },
-        reception: { title: 'Wedding reception', venue: 'White Palace - Pearl Hall', address: '194 Hoang Van Thu, Ward 9, Phu Nhuan District, Ho Chi Minh City', note: 'Lunch and celebration with us.' }
-      },
+      events: { engagement: 'Engagement ceremony', ceremony: 'Wedding ceremony' },
+      families: { bride: "Bride's family home", groom: "Groom's family home" },
       storyTitle: 'Our story',
-      story: 'From an unexpected coffee meeting to long journeys together, we have learned to make each other feel at home. Today, we look forward to continuing our story alongside the people we love.',
+      story: 'We are delighted to share these meaningful moments with our family and friends.',
       albumTitle: 'Photo gallery', albumLead: 'Small moments that make a shared journey.',
       venueTitle: 'The venue', venueLead: 'We look forward to welcoming you on our special day.',
       directions: 'Get directions',
-      guestTitle: 'Guest information',
-      dressCode: 'Dress code',
-      dress: 'Elegant and warm',
-      contact: 'Contact',
+      gift: { title: 'Wedding gifts', message: 'Your presence and kind wishes mean so much to us.', qrAlt: 'Vietcombank wedding gift QR code' },
       footer: 'Thank you for being part of our day.',
+      music: {
+        title: 'Wedding music',
+        ready: 'Tap or press a key to start the music.',
+        playing: 'Music is playing.',
+        paused: 'Music is paused.',
+        blocked: 'Playback was blocked. Press play to try again.',
+        error: 'Could not load the music. Please check the MP3 file.',
+        play: 'Play music',
+        pause: 'Pause music'
+      },
       close: 'Close',
       previous: 'Previous photo',
       next: 'Next photo'
@@ -53,22 +67,29 @@ const resources = {
   fr: {
     translation: {
       nav: { schedule: 'Programme', story: 'Notre histoire', album: 'Album', venue: 'Lieu' },
-      hero: { eyebrow: 'Nous allons nous marier', date: '21 · 02 · 2027', titleOne: 'Dương Toàn', titleTwo: 'Thùy Dung', message: 'Nous serions honorés que vous partagiez cette journée si spéciale avec nous.', cta: 'Voir le programme' },
+      languageSelector: 'Choisir une langue',
+      invitation: { overline: 'Un jour très spécial', prompt: 'Une invitation pour vous', open: "Ouvrir l’invitation", title: 'Vous êtes invités', note: 'Nous avons hâte de célébrer avec vous' },
+      hero: { eyebrow: 'Nous allons nous marier', message: 'Nous serions honorés que vous partagiez cette journée si spéciale avec nous.', cta: 'Voir le programme' },
       scheduleTitle: 'Le programme', scheduleLead: 'Une belle journée entourés de nos proches.',
-      events: {
-        ceremony: { title: 'Cérémonie de mariage', venue: 'Cathédrale Notre-Dame', address: '01 Cong xa Paris, arrondissement 1, Hô-Chi-Minh-Ville', note: 'Veuillez arriver 30 minutes avant.' },
-        reception: { title: 'Réception de mariage', venue: 'White Palace - Pearl Hall', address: '194 Hoang Van Thu, quartier 9, arrondissement de Phu Nhuan, Hô-Chi-Minh-Ville', note: 'Déjeuner et fête en notre compagnie.' }
-      },
+      events: { engagement: 'Cérémonie de fiançailles', ceremony: 'Cérémonie de mariage' },
+      families: { bride: 'Domicile de la famille de la mariée', groom: 'Domicile de la famille du marié' },
       storyTitle: 'Notre histoire',
-      story: "D'un café improvisé à de longs voyages ensemble, nous avons appris à nous sentir chez nous avec l'autre. Aujourd'hui, nous avons hâte de poursuivre notre histoire auprès des personnes que nous aimons.",
+      story: 'Nous sommes heureux de partager ces moments précieux avec nos familles et nos amis.',
       albumTitle: 'Album photo', albumLead: "Les petits instants qui composent un long voyage.",
       venueTitle: 'Le lieu', venueLead: 'Nous avons hâte de vous accueillir pour notre jour spécial.',
       directions: 'Itinéraire',
-      guestTitle: 'Informations invités',
-      dressCode: 'Tenue',
-      dress: 'Élégante et chaleureuse',
-      contact: 'Contact',
+      gift: { title: 'Cadeaux de mariage', message: 'Votre présence et vos vœux nous comblent de joie.', qrAlt: 'Code QR Vietcombank pour les cadeaux de mariage' },
       footer: 'Merci de faire partie de ce jour.',
+      music: {
+        title: 'Musique du mariage',
+        ready: 'Touchez l’écran ou appuyez sur une touche pour lancer la musique.',
+        playing: 'Musique en cours de lecture.',
+        paused: 'Musique en pause.',
+        blocked: 'La lecture a été bloquée. Appuyez sur lecture pour réessayer.',
+        error: 'Impossible de charger la musique. Veuillez vérifier le fichier MP3.',
+        play: 'Lire la musique',
+        pause: 'Mettre la musique en pause'
+      },
       close: 'Fermer',
       previous: 'Photo précédente',
       next: 'Photo suivante'
@@ -90,3 +111,6 @@ i18n.use(initReactI18next).init({
 })
 
 document.documentElement.lang = initialLocale
+i18n.on('languageChanged', (locale) => {
+  document.documentElement.lang = locale
+})

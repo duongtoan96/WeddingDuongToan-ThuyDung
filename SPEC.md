@@ -168,11 +168,15 @@ Static hosting must not expose private contact or API credentials.
 - Use warm, elegant, and readable typography.
 - Avoid small text; body text should be at least 16 px on mobile.
 - Respect system reduced-motion preferences.
+- Begin scrolling down slowly from the current position after a short delay, including after a reload restores a scroll position. Stop until reload on pointer, touch, wheel, or keyboard interaction, or at the bottom of the page. Disable automatic scrolling when reduced motion is requested and preserve section links.
 - Preserve aspect ratios and avoid cumulative layout shift.
 - Keep navigation and long text understandable in Vietnamese, English, and French.
 - No horizontal page overflow at 320 px or above.
 - Use sufficient color contrast.
-- Avoid autoplaying audio or video.
+- Show an animated invitation cover with a language selector; opening the envelope reveals the main site. Respect reduced-motion preferences.
+- Attempt to play wedding music when the invitation opens and retry after a visitor interaction if necessary; respect browser playback restrictions.
+- Play an authorized MP3 file from `public/music/`, with a floating play/pause icon that rotates while playing and respects reduced-motion preferences.
+- Loop the configured audio and provide localized playback and error feedback.
 
 ## 7. Visual and Content Configuration
 
@@ -408,5 +412,4 @@ Items for later phases:
 - Guestbook.
 - Countdown.
 - Additional languages beyond Vietnamese, English, and French.
-- Music player.
 - Advanced animation.
