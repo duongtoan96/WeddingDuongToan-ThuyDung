@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight, Heart, MapPin, X } from 'lucide-react'
 import WeddingMusic from './WeddingMusic'
@@ -8,13 +8,16 @@ import InvitationCover from './InvitationCover'
 import LanguageSelector from './LanguageSelector'
 
 const photos = [
-  { file: 'photo-1.svg', vi: 'Khoảnh khắc hôn nhau', en: 'A kiss together', fr: 'Un baiser ensemble' },
-  { file: 'photo-2.svg', vi: 'Bên nhau dưới ánh nắng', en: 'Together in the sunlight', fr: 'Ensemble sous le soleil' },
-  { file: 'photo-3.svg', vi: 'Chuyến đi của chúng tôi', en: 'A moment from our journey', fr: 'Un moment de notre voyage' },
-  { file: 'photo-4.svg', vi: 'Khoảnh khắc tự nhiên', en: 'A candid moment', fr: 'Un moment spontané' },
-  { file: 'photo-5.svg', vi: 'Vùng đồng quê yên bình', en: 'Peaceful countryside', fr: 'Campagne paisible' },
-  { file: 'photo-6.svg', vi: 'Kỷ niệm trước ngày cưới', en: 'Before our wedding day', fr: 'Avant notre jour de mariage' },
+  { file: '1 (26) copy.jpg', width: 1477, height: 2068, vi: 'Cặp đôi bên chiếc ghế trong phòng chụp', en: 'The couple by a chair in the studio', fr: 'Le couple près d’une chaise en studio' },
+  { file: 'JIN_8374.jpg', width: 8256, height: 5504, vi: 'Cặp đôi nắm tay nhau bên rèm trắng', en: 'The couple holding hands by white curtains', fr: 'Le couple se tenant la main devant des rideaux blancs' },
+  { file: 'JIN_8514.jpg', width: 5453, height: 8179, vi: 'Cặp đôi mỉm cười bên nhau', en: 'The couple smiling together', fr: 'Le couple souriant ensemble' },
+  { file: 'JIN_8777.jpg', width: 3265, height: 4898, vi: 'Cô dâu cầm bó hoa giữa những bông hoa đỏ', en: 'The bride holding a bouquet among red flowers', fr: 'La mariée portant un bouquet parmi des fleurs rouges' },
+  { file: 'JIN_8826.jpg', width: 3265, height: 4898, vi: 'Cặp đôi đứng bên nhau giữa những bông hoa đỏ', en: 'The couple standing together among red flowers', fr: 'Le couple debout parmi des fleurs rouges' },
+  { file: 'JIN_8879.jpg', width: 3265, height: 4898, vi: 'Cặp đôi nắm tay, cô dâu giơ bó hoa đỏ', en: 'The couple holding hands as the bride raises a red bouquet', fr: 'Le couple se tient la main, la mariée lève son bouquet rouge' },
+  { file: 'JIN_9073.jpg', width: 3265, height: 4898, vi: 'Cặp đôi ôm nhau bên những bông hoa đỏ', en: 'The couple embracing beside red flowers', fr: 'Le couple s’enlaçant près de fleurs rouges' },
 ]
+
+const photoUrl = (file: string) => `${import.meta.env.BASE_URL}images/album/${encodeURIComponent(file)}`
 
 function App() {
   const [opened, setOpened] = useState(false)
@@ -26,10 +29,25 @@ function WeddingSite() {
   useAutoScroll()
   const { t, i18n } = useTranslation()
   const [selectedPhoto, setSelectedPhoto] = useState<number | null>(null)
+  const galleryRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     document.documentElement.lang = i18n.language
   }, [i18n.language])
+
+  useEffect(() => {
+    if (!galleryRef.current || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.1 })
+    galleryRef.current.querySelectorAll('.gallery-item').forEach((item) => observer.observe(item))
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     if (window.location.hash) {
@@ -71,7 +89,7 @@ function WeddingSite() {
 
       <main>
         <section className="hero" id="top">
-          <img className="hero-photo" src="./images/photo-1.svg" alt={photoLabel(photos[0])} />
+          <img className="hero-photo" src={photoUrl(photos[1].file)} alt={photoLabel(photos[1])} />
           <div className="hero-card">
             <p className="eyebrow">{t('hero.eyebrow')}</p>
             <p className="date">{formatWeddingDate(wedding.weddingDate, i18n.language)}</p>
@@ -105,7 +123,7 @@ function WeddingSite() {
         </section>
 
         <section className="section story" id="story">
-          <img className="story-photo" src="./images/photo-3.svg" alt={photoLabel(photos[2])} />
+          <img className="story-photo" src={photoUrl(photos[2].file)} alt={photoLabel(photos[2])} />
           <div className="story-copy">
             <p className="eyebrow">Our journey</p>
             <h2>{t('storyTitle')}</h2>
@@ -119,10 +137,10 @@ function WeddingSite() {
             <h2>{t('albumTitle')}</h2>
             <p>{t('albumLead')}</p>
           </div>
-          <div className="gallery">
+          <div className="gallery" ref={galleryRef}>
             {photos.map((photo, index) => (
-              <button type="button" className={`gallery-item item-${index + 1}`} key={photo.file} onClick={() => setSelectedPhoto(index)} aria-label={photoLabel(photo)}>
-                <img src={`./images/${photo.file}`} alt={photoLabel(photo)} loading={index > 2 ? 'lazy' : 'eager'} />
+              <button type="button" className={`gallery-item${photo.width > photo.height ? ' is-landscape' : ''}`} key={photo.file} onClick={() => setSelectedPhoto(index)} aria-label={photoLabel(photo)}>
+                <img src={photoUrl(photo.file)} alt={photoLabel(photo)} width={photo.width} height={photo.height} loading="lazy" />
               </button>
             ))}
           </div>
@@ -163,7 +181,7 @@ function WeddingSite() {
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={photoLabel(photos[selectedPhoto])} onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedPhoto(null) }}>
           <button type="button" className="lightbox-close" onClick={() => setSelectedPhoto(null)} aria-label={t('close')}><X /></button>
           <button type="button" className="lightbox-arrow left" onClick={() => setSelectedPhoto((selectedPhoto - 1 + photos.length) % photos.length)} aria-label={t('previous')}><ChevronLeft /></button>
-          <img src={`./images/${photos[selectedPhoto].file}`} alt={photoLabel(photos[selectedPhoto])} />
+          <img src={photoUrl(photos[selectedPhoto].file)} alt={photoLabel(photos[selectedPhoto])} />
           <button type="button" className="lightbox-arrow right" onClick={() => setSelectedPhoto((selectedPhoto + 1) % photos.length)} aria-label={t('next')}><ChevronRight /></button>
         </div>
       )}

@@ -33,12 +33,15 @@ The workflow in `.github/workflows/deploy.yml` builds and publishes `dist/` auto
 
 - Interface translations: `src/i18n.ts`
 - Wedding dates, families, addresses, map links, and gift details: `src/wedding.ts`
-- Photo labels: `src/App.tsx`
+- Album photo filenames and translated descriptions: `src/App.tsx`
 - Visual styling: `src/styles.css`
-- Photo assets: `public/images/`
+- Album photos: `public/images/album/`
+- Invitation cover background: `public/images/background/37 copy.jpg`
 - Wedding music: `public/music/Đô Trưởng (New).mp3`
 
-The photo illustrations are placeholders. Replace them before publishing. The wedding details were transcribed from `public/Data/WeddingDetails.xlsx`; changes to the spreadsheet do not automatically update the site. Update `src/wedding.ts` as well.
+The album list in `src/App.tsx` must be updated when adding, removing, or renaming photos, including their descriptions in all three languages. The wedding details were transcribed from `public/Data/WeddingDetails.xlsx`; changes to the spreadsheet do not automatically update the site. Update `src/wedding.ts` as well.
+
+Album photos appear uncropped in a scrolling layout and can be opened in the full-screen viewer. Each photo has its original width and height in the album list to reserve space while it loads. Photos animate into view when supported; the animation is disabled for guests who prefer reduced motion.
 
 The gift details and QR image are visible to all visitors. The spreadsheet in `public/Data/` is also included in the deployed site; remove or relocate it before publishing if it should not be public.
 
