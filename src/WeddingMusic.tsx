@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Music2, Pause } from 'lucide-react'
 
 const MUSIC_FILE = `${import.meta.env.BASE_URL}music/${encodeURIComponent('Đô Trưởng (New).mp3')}`
+const MUSIC_VOLUME = 0.8
 
 type MusicStatus = 'ready' | 'playing' | 'paused' | 'blocked' | 'error'
 
@@ -40,7 +41,10 @@ export default function WeddingMusic() {
 
     window.addEventListener('pointerdown', startAfterInteraction)
     window.addEventListener('keydown', startAfterInteraction)
-    if (audioRef.current) playMusic(audioRef.current)
+    if (audioRef.current) {
+      audioRef.current.volume = MUSIC_VOLUME
+      playMusic(audioRef.current)
+    }
     return () => {
       playRequestRef.current++
       window.removeEventListener('pointerdown', startAfterInteraction)

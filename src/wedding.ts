@@ -7,11 +7,13 @@ export const wedding = {
       parents: 'Ông Nguyễn Bá Ngọc, bà Nguyễn Thị Thủy',
       address: 'Xóm Đạo Ngạn, Xã Cát Ngạn, Tỉnh Nghệ An',
       mapUrl: 'https://maps.app.goo.gl/P7EHtvwhuH55PehC7',
+      phone: '+84399936777',
     },
     groom: {
       parents: 'Ông Dương Lê Hồng, bà Nguyễn Thị Hương',
       address: 'Xóm Thanh Tiên, Xã Tam Đồng, Tỉnh Nghệ An',
       mapUrl: 'https://maps.app.goo.gl/tnW7bnyWrRvid5oKA',
+      phone: '+84328322858',
     },
   },
   events: [

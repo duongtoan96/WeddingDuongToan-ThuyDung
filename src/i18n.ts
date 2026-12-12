@@ -16,6 +16,8 @@ const resources = {
       albumTitle: 'Album ảnh', albumLead: 'Những khoảnh khắc nhỏ tạo nên cả một hành trình.',
       venueTitle: 'Địa điểm', venueLead: 'Rất mong được đón tiếp bạn trong ngày trọng đại.',
       directions: 'Chỉ đường',
+      call: 'Gọi điện',
+      callFamily: 'Gọi điện đến {{family}}',
       gift: { title: 'Hộp quà', message: 'Sự hiện diện và lời chúc của bạn là niềm vui của chúng tôi.', qrAlt: 'Mã QR hộp quà cưới Vietcombank' },
       footer: 'Cảm ơn bạn đã là một phần trong ngày của chúng tôi.',
       music: {
@@ -37,7 +39,7 @@ const resources = {
     translation: {
       nav: { schedule: 'Schedule', story: 'Our story', album: 'Gallery', venue: 'Venue' },
       languageSelector: 'Choose a language',
-      invitation: { overline: 'A very special day', prompt: 'An invitation for you', open: 'Open invitation', title: 'You are invited', note: 'We look forward to celebrating with you' },
+      invitation: { overline: 'A very special day', prompt: 'An invitation for you', open: 'Open invitation', title: 'Wedding Invitation', note: 'Looking forward to celebrating with you on our special day' },
       hero: { eyebrow: 'We are getting married', message: 'We would be honoured to have you share this special day with us.', cta: 'View schedule' },
       scheduleTitle: 'The schedule', scheduleLead: 'A beautiful day with family and friends.',
       events: { engagement: 'Engagement ceremony', ceremony: 'Wedding ceremony' },
@@ -47,6 +49,8 @@ const resources = {
       albumTitle: 'Photo gallery', albumLead: 'Small moments that make a shared journey.',
       venueTitle: 'The venue', venueLead: 'We look forward to welcoming you on our special day.',
       directions: 'Get directions',
+      call: 'Call',
+      callFamily: 'Call {{family}}',
       gift: { title: 'Wedding gifts', message: 'Your presence and kind wishes mean so much to us.', qrAlt: 'Vietcombank wedding gift QR code' },
       footer: 'Thank you for being part of our day.',
       music: {
@@ -68,7 +72,7 @@ const resources = {
     translation: {
       nav: { schedule: 'Programme', story: 'Notre histoire', album: 'Album', venue: 'Lieu' },
       languageSelector: 'Choisir une langue',
-      invitation: { overline: 'Un jour très spécial', prompt: 'Une invitation pour vous', open: "Ouvrir l’invitation", title: 'Vous êtes invités', note: 'Nous avons hâte de célébrer avec vous' },
+      invitation: { overline: 'Un jour très spécial', prompt: 'Une invitation pour vous', open: "Ouvrir l’invitation", title: 'Vous êtes invités', note: 'Nous serions heureux de célébrer ce jour spécial avec vous' },
       hero: { eyebrow: 'Nous allons nous marier', message: 'Nous serions honorés que vous partagiez cette journée si spéciale avec nous.', cta: 'Voir le programme' },
       scheduleTitle: 'Le programme', scheduleLead: 'Une belle journée entourés de nos proches.',
       events: { engagement: 'Cérémonie de fiançailles', ceremony: 'Cérémonie de mariage' },
@@ -78,6 +82,8 @@ const resources = {
       albumTitle: 'Album photo', albumLead: "Les petits instants qui composent un long voyage.",
       venueTitle: 'Le lieu', venueLead: 'Nous avons hâte de vous accueillir pour notre jour spécial.',
       directions: 'Itinéraire',
+      call: 'Appeler',
+      callFamily: 'Appeler : {{family}}',
       gift: { title: 'Cadeaux de mariage', message: 'Votre présence et vos vœux nous comblent de joie.', qrAlt: 'Code QR Vietcombank pour les cadeaux de mariage' },
       footer: 'Merci de faire partie de ce jour.',
       music: {

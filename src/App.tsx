@@ -19,10 +19,29 @@ const photos = [
 
 const photoUrl = (file: string) => `${import.meta.env.BASE_URL}images/album/${encodeURIComponent(file)}`
 
+function FamilyActions({ family, buttons = false }: { family: keyof typeof wedding.families, buttons?: boolean }) {
+  const { t } = useTranslation()
+  const details = wedding.families[family]
+
+  return (
+    <div className={`family-actions${buttons ? ' family-actions-buttons' : ''}`}>
+      <a className={buttons ? 'secondary-button' : undefined} href={details.mapUrl} target="_blank" rel="noopener noreferrer">{t('directions')}</a>
+      <a className={buttons ? 'secondary-button' : undefined} href={`tel:${details.phone}`} aria-label={t('callFamily', { family: t(`families.${family}`) })}>{t('call')}</a>
+    </div>
+  )
+}
+
 function App() {
   const [opened, setOpened] = useState(false)
 
-  return opened ? <WeddingSite /> : <InvitationCover onOpen={() => setOpened(true)} />
+  return (
+    <>
+      <div className={`cover-petals${opened ? ' site-petals' : ''}`} aria-hidden="true">
+        {Array.from({ length: 10 }, (_, index) => <span className="cover-petal" key={index} />)}
+      </div>
+      {opened ? <WeddingSite /> : <InvitationCover onOpen={() => setOpened(true)} />}
+    </>
+  )
 }
 
 function WeddingSite() {
@@ -115,7 +134,7 @@ function WeddingSite() {
                   <h3>{t(`events.${event.id}`)}</h3>
                   <p className="venue-name">{t(`families.${event.family}`)}</p>
                   <p className="address"><MapPin size={16} /> {wedding.families[event.family].address}</p>
-                  <a href={wedding.families[event.family].mapUrl} target="_blank" rel="noopener noreferrer">{t('directions')}</a>
+                  <FamilyActions family={event.family} />
                 </div>
               </article>
             ))}
@@ -156,7 +175,7 @@ function WeddingSite() {
                 <h3>{t(`families.${family}`)}</h3>
                 <p>{wedding.families[family].parents}</p>
                 <p>{wedding.families[family].address}</p>
-                <a className="secondary-button" href={wedding.families[family].mapUrl} target="_blank" rel="noopener noreferrer">{t('directions')}</a>
+                <FamilyActions family={family} buttons />
               </div>
             ))}
           </div>
