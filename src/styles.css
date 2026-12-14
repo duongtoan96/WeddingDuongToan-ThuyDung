@@ -38,13 +38,11 @@ img { display: block; max-width: 100%; }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  width: fit-content;
+  width: 44px;
+  height: 44px;
   text-decoration: none;
-  font-family: inherit;
-  font-size: 21px;
-  font-weight: 600;
 }
+.brand img { width: 44px; height: 44px; object-fit: contain; }
 
 .topbar nav { display: flex; justify-content: center; gap: clamp(18px, 3vw, 42px); }
 .topbar nav a { text-decoration: none; font-size: 13px; font-weight: 600; }
@@ -104,6 +102,7 @@ img { display: block; max-width: 100%; }
   font-weight: 500;
 }
 .hero h1 em { font-size: 32px; color: var(--rose); font-weight: 500; }
+.hero-logo { width: min(100%, 420px); height: auto; object-fit: contain; }
 .hero-message { max-width: 420px; margin: 38px auto 32px; line-height: 1.8; color: #625d56; }
 .primary-button, .secondary-button {
   min-height: 48px;
@@ -317,7 +316,7 @@ footer span { color: #817c75; font-size: 13px; }
 
 @media (max-width: 560px) {
   .topbar { grid-template-columns: 44px 1fr auto; }
-  .brand { font-size: 17px; }
+  .brand, .brand img { width: 40px; height: 40px; }
   .languages button { min-width: 34px; min-height: 34px; font-size: 10px; }
   .hero-photo { min-height: 44vh; }
   .hero-card { min-height: 420px; }

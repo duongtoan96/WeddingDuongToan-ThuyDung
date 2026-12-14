@@ -97,7 +97,9 @@ function WeddingSite() {
   return (
     <>
       <header className="topbar">
-        <a className="brand" href="#top" aria-label="Wedding home">T <Heart size={12} fill="currentColor" /> D</a>
+        <a className="brand" href="#top" aria-label="Wedding home">
+          <img src={`${import.meta.env.BASE_URL}images/icons/logo-TD.png`} alt="" />
+        </a>
         <nav aria-label="Main navigation">
           <a href="#schedule">{t('nav.schedule')}</a>
           <a href="#story">{t('nav.story')}</a>
@@ -112,7 +114,9 @@ function WeddingSite() {
           <div className="hero-card">
             <p className="eyebrow">{t('hero.eyebrow')}</p>
             <p className="date">{formatWeddingDate(wedding.weddingDate, i18n.language)}</p>
-            <h1 id="wedding-title" tabIndex={-1}><span>{wedding.groom}</span><em>&</em><span>{wedding.bride}</span></h1>
+            <h1 id="wedding-title" tabIndex={-1}>
+              <img className="hero-logo" src={`${import.meta.env.BASE_URL}images/icons/logo-TD-full.png`} alt={`${wedding.groom} & ${wedding.bride}`} />
+            </h1>
             <p className="hero-message">{t('hero.message')}</p>
             <a className="primary-button" href="#schedule">{t('hero.cta')}</a>
           </div>
