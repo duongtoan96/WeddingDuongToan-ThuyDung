@@ -55,6 +55,8 @@ The family phone numbers, gift details, and QR image are visible to all visitors
 
 Guests first see an invitation cover and can choose a language before opening it. The main page appears after they open the envelope; the cover is shown again on a reload. Section links still lead to their intended section after the invitation is opened.
 
+The layout adapts to phone and desktop widths; on short landscape screens the cover places the invitation beside the envelope.
+
 When opened, the invitation card and envelope move toward the center: the card grows while the envelope shrinks and disappears behind it, before the main page appears. Guests who prefer reduced motion skip this transition.
 
 Decorative flowers fall continuously across the invitation cover and main site, including when reduced motion is enabled.

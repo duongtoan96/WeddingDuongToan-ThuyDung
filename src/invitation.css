@@ -138,10 +138,18 @@
   gap: 6px;
   margin-top: 9px;
   color: #533316;
-  filter: drop-shadow(1px 1px 0 #fffaf0) drop-shadow(-1px -1px 0 #fffaf0) drop-shadow(0 0 3px #fffaf0);
 }
-.cover-pointing-hand { flex: 0 0 auto; animation: point-envelope var(--invitation-pulse-duration) ease-in-out infinite; }
-.cover-open-text { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.cover-pointing-hand {
+  flex: 0 0 auto;
+  filter: drop-shadow(2px 0 0 #fffaf0) drop-shadow(-2px 0 0 #fffaf0) drop-shadow(0 2px 0 #fffaf0) drop-shadow(0 -2px 0 #fffaf0) drop-shadow(0 0 5px #fffaf0);
+  animation: point-envelope var(--invitation-pulse-duration) ease-in-out infinite;
+}
+.cover-open-text {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-shadow: 2px 0 #fffaf0, -2px 0 #fffaf0, 0 2px #fffaf0, 0 -2px #fffaf0, 1px 1px #fffaf0, -1px -1px #fffaf0, 1px -1px #fffaf0, -1px 1px #fffaf0, 0 0 6px #fffaf0;
+}
 .cover-open-text span { white-space: pre; animation: reveal-letter 4s linear infinite both; }
 .cover-details {
   margin-top: 26px;
@@ -189,6 +197,30 @@
   .cover-details {
     margin-top: auto;
   }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .invitation-cover {
+    align-items: center;
+    justify-items: center;
+    padding: 56px max(20px, env(safe-area-inset-right)) 20px max(20px, env(safe-area-inset-left));
+  }
+  .cover-language { top: 10px; right: max(16px, env(safe-area-inset-right)); }
+  .cover-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'overline details' 'prompt details' 'envelope details';
+    align-items: center;
+    gap: 0 16px;
+    width: min(100%, 720px);
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+  }
+  .cover-overline, .cover-prompt { padding: 3px 6px; font-size: 16px; }
+  .cover-overline { grid-area: overline; }
+  .cover-prompt { grid-area: prompt; margin: 0; }
+  .envelope-button { grid-area: envelope; width: min(100%, 140px, 40vh); padding-top: 0; }
+  .cover-details { grid-area: details; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .invitation-cover.is-opening, .envelope-image-wrap, .is-opening .envelope-image-wrap, .cover-pointing-hand, .cover-open-text span { animation: none; }
