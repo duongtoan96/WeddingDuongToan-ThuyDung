@@ -97,10 +97,10 @@ function WeddingSite() {
   return (
     <>
       <header className="topbar">
-        <a className="brand" href="#top" aria-label="Wedding home">
+        <a className="brand" href="#top" aria-label={t('home')}>
           <img src={`${import.meta.env.BASE_URL}images/icons/logo-TD.png`} alt="" />
         </a>
-        <nav aria-label="Main navigation">
+        <nav aria-label={t('mainNavigation')}>
           <a href="#schedule">{t('nav.schedule')}</a>
           <a href="#story">{t('nav.story')}</a>
           <a href="#album">{t('nav.album')}</a>
@@ -124,7 +124,7 @@ function WeddingSite() {
 
         <section className="section schedule" id="schedule">
           <div className="section-heading">
-            <p className="eyebrow">Save the date</p>
+            <p className="eyebrow">{t('sectionOverline.schedule')}</p>
             <h2>{t('scheduleTitle')}</h2>
             <p>{t('scheduleLead')}</p>
           </div>
@@ -137,7 +137,7 @@ function WeddingSite() {
                   <p className="event-type">{String(index + 1).padStart(2, '0')} / {formatWeddingDate(event.date, i18n.language)}</p>
                   <h3>{t(`events.${event.id}`)}</h3>
                   <p className="venue-name">{t(`families.${event.family}`)}</p>
-                  <p className="address"><MapPin size={16} /> {wedding.families[event.family].address}</p>
+                  <p className="address"><MapPin size={16} /> {t('address', wedding.families[event.family].address)}</p>
                   <FamilyActions family={event.family} />
                 </div>
               </article>
@@ -148,7 +148,7 @@ function WeddingSite() {
         <section className="section story" id="story">
           <img className="story-photo" src={photoUrl(photos[2].file)} alt={photoLabel(photos[2])} />
           <div className="story-copy">
-            <p className="eyebrow">Our journey</p>
+            <p className="eyebrow">{t('sectionOverline.story')}</p>
             <h2>{t('storyTitle')}</h2>
             <p>{t('story')}</p>
           </div>
@@ -156,7 +156,7 @@ function WeddingSite() {
 
         <section className="section album" id="album">
           <div className="section-heading">
-            <p className="eyebrow">Memories</p>
+            <p className="eyebrow">{t('sectionOverline.album')}</p>
             <h2>{t('albumTitle')}</h2>
             <p>{t('albumLead')}</p>
           </div>
@@ -171,14 +171,14 @@ function WeddingSite() {
 
         <section className="section venue" id="venue">
           <div className="venue-copy">
-            <p className="eyebrow">Join us</p>
+            <p className="eyebrow">{t('sectionOverline.venue')}</p>
             <h2>{t('venueTitle')}</h2>
             <p>{t('venueLead')}</p>
             {(['bride', 'groom'] as const).map((family) => (
               <div className="family-details" key={family}>
                 <h3>{t(`families.${family}`)}</h3>
-                <p>{wedding.families[family].parents}</p>
-                <p>{wedding.families[family].address}</p>
+                <p>{t('parents', wedding.families[family].parents)}</p>
+                <p>{t('address', wedding.families[family].address)}</p>
                 <FamilyActions family={family} buttons />
               </div>
             ))}

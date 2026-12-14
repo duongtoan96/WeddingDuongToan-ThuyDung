@@ -4,14 +4,14 @@ export const wedding = {
   weddingDate: '2027-02-21',
   families: {
     bride: {
-      parents: 'Ông Nguyễn Bá Ngọc, bà Nguyễn Thị Thủy',
-      address: 'Xóm Đạo Ngạn, Xã Cát Ngạn, Tỉnh Nghệ An',
+      parents: { father: 'Nguyễn Bá Ngọc', mother: 'Nguyễn Thị Thủy' },
+      address: { hamlet: 'Đạo Ngạn', commune: 'Cát Ngạn', province: 'Nghệ An' },
       mapUrl: 'https://maps.app.goo.gl/P7EHtvwhuH55PehC7',
       phone: '+84399936777',
     },
     groom: {
-      parents: 'Ông Dương Lê Hồng, bà Nguyễn Thị Hương',
-      address: 'Xóm Thanh Tiên, Xã Tam Đồng, Tỉnh Nghệ An',
+      parents: { father: 'Dương Lê Hồng', mother: 'Nguyễn Thị Hương' },
+      address: { hamlet: 'Thanh Tiên', commune: 'Tam Đồng', province: 'Nghệ An' },
       mapUrl: 'https://maps.app.goo.gl/tnW7bnyWrRvid5oKA',
       phone: '+84328322858',
     },

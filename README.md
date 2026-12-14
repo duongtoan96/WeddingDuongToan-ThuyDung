@@ -45,6 +45,8 @@ The workflow in `.github/workflows/deploy.yml` builds and publishes `dist/` auto
 
 The album list in `src/App.tsx` must be updated when adding, removing, or renaming photos, including their descriptions in all three languages. The wedding details were transcribed from `public/Data/WeddingDetails.xlsx`; changes to the spreadsheet do not automatically update the site. Update `src/wedding.ts` as well.
 
+Family names and address components are stored in `src/wedding.ts`; their honorifics and address labels are translated in `src/i18n.ts`.
+
 The invitation card images contain baked-in names, date, and message. If these details change, update all three images as well as `src/wedding.ts` and the corresponding invitation translations in `src/i18n.ts`.
 
 Album photos appear uncropped in a scrolling layout and can be opened in the full-screen viewer. Each photo has its original width and height in the album list to reserve space while it loads. Photos animate into view when supported; the animation is disabled for guests who prefer reduced motion.
